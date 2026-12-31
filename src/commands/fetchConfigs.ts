@@ -42,13 +42,13 @@ export async function run(params?: {
 
   let projectsResponse: AxiosResponse<ProjectsContract> | undefined = undefined;
   try {
-    projectsResponse = await axios.post(
+    projectsResponse = await axios.post<ProjectsContract>(
       `https://${getTierPrefix()}api.statsig.com/developer/v1/projects`,
       { sinceTime: sinceTime },
       { headers: { 'statsig-api-key': token } },
     );
   } catch (e: unknown) {
-    projectsResponse = (e as AxiosError)?.response;
+    projectsResponse = (e as AxiosError<ProjectsContract>)?.response;
   }
 
   if (projectsResponse?.status !== 200) {
